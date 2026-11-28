@@ -20,3 +20,11 @@ test('the WhatsApp message has the correct recipient, variants, subtotal, and no
  assert.match(msg,/Subtotal de dips: \$300 MXN/);
  assert.match(msg,/Para el sábado & domingo Por favor/);
 });
+test('all flavors have a description and the page links to the supplied Google Maps location',()=>{
+ const {MENU}=require('../dist/menu.js');
+ const html=require('node:fs').readFileSync(require('node:path').join(__dirname,'../dist/index.html'),'utf8');
+ assert.equal(MENU.length,4);
+ assert.ok(MENU.every(x=>x.description.length>20));
+ assert.match(html,/id="nosotros"/);
+ assert.match(html,/https:\/\/maps\.app\.goo\.gl\/yQMqtVP6XbgCKgcY7/);
+});

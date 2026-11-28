@@ -1,9 +1,9 @@
 'use strict';
 const MENU = [
-  {id:'ajo', name:'Ajo'},
-  {id:'xcatik', name:'Xcatik'},
-  {id:'chipotle', name:'Chipotle'},
-  {id:'queso-de-bola', name:'Queso de bola'}
+  {id:'ajo', name:'Ajo', description:'Cremoso y con el sabor clásico del ajo. Va bien con pan tostado o galletas saladas.'},
+  {id:'xcatik', name:'Xcatik', description:'Queso crema con el toque del chile xcatik, un sabor muy yucateco.'},
+  {id:'chipotle', name:'Chipotle', description:'El ahumado del chipotle y un toque picante en una base cremosa.'},
+  {id:'queso-de-bola', name:'Queso de bola', description:'Cremoso, con el sabor característico del queso de bola. Pruébalo con una tostada.'}
 ];
 const SIZES = [{id:'cuarto', name:'250 g', price:50},{id:'kilo', name:'1 kg', price:200}];
 const PHONE = '529995432893';
@@ -43,7 +43,7 @@ if(typeof document!=='undefined') {
   try{cart=safeCart(JSON.parse(localStorage.getItem(KEY)));}catch{}
   const cartEl=$('#items'), wa=$('#whatsapp'), note=$('#note');
   const menu=$('#catalog');
-  menu.innerHTML=MENU.map(({id,name})=>`<article class="card"><img src="fotos/${id}.webp" alt="Dip de ${name} de Doña Conchy" width="500" height="385" loading="lazy"><div class="card-content"><h3>${name}</h3><div class="sizes" role="group" aria-label="Presentación de ${name}">${SIZES.map((s,i)=>`<button type="button" data-size="${s.id}" aria-pressed="${i===0}">${s.name}<small>${mxn(s.price)}</small></button>`).join('')}</div><button type="button" class="button" data-add="${id}" aria-label="Agregar dip de ${name}">Agregar</button></div></article>`).join('');
+  menu.innerHTML=MENU.map(({id,name,description})=>`<article class="card"><img src="fotos/${id}.webp" alt="Dip de ${name} de Doña Conchy" width="500" height="385" loading="lazy"><div class="card-content"><h3>${name}</h3><p class="flavor-description">${description}</p><div class="sizes" role="group" aria-label="Presentación de ${name}">${SIZES.map((s,i)=>`<button type="button" data-size="${s.id}" aria-pressed="${i===0}">${s.name}<small>${mxn(s.price)}</small></button>`).join('')}</div><button type="button" class="button" data-add="${id}" aria-label="Agregar dip de ${name}">Agregar</button></div></article>`).join('');
   const link=()=>{
     const url=orderLink(cart,note.value);
     if(url){wa.href=url;wa.removeAttribute('aria-disabled');}
