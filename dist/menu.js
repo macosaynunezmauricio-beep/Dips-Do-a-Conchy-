@@ -3,7 +3,7 @@ const MENU = [
   {id:'ajo', name:'Ajo', description:'Cremoso y con el sabor clásico del ajo. Va bien con pan tostado o galletas saladas.'},
   {id:'xcatik', name:'Xcatik', description:'Queso crema con el toque del chile xcatik, un sabor muy yucateco.'},
   {id:'chipotle', name:'Chipotle', description:'El ahumado del chipotle y un toque picante en una base cremosa.'},
-  {id:'queso-de-bola', name:'Queso de bola', description:'Cremoso, con el sabor característico del queso de bola. Pruébalo con una tostada.'}
+  {id:'queso-de-bola', name:'Queso de bola', description:'Cremoso, con el sabor característico del queso de bola. Pruébalo con pan tostado.'}
 ];
 const SIZES = [{id:'cuarto', name:'250 g', price:50},{id:'kilo', name:'1 kg', price:200}];
 const PHONE = '529995432893';
