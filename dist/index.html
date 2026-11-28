@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#452321">
+<meta name="description" content="Elige tus dips de Doña Conchy, arma tu pedido y envíalo por WhatsApp. Ajo, xcatik, chipotle y queso de bola en Mérida.">
+<title>Dips de Doña Conchy · Menú y pedidos</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="estilos.css">
+<script src="menu.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#menu">Ir al menú</a>
+<header class="top"><div class="shell top-inner">
+<a class="brand" href="./"><span class="stamp" aria-hidden="true">DC</span><span>Dips de <strong>Doña Conchy</strong></span></a>
+<a class="top-link" href="#pedido">Mi pedido <span class="count" data-count>0</span></a>
+</div></header>
+<main>
+<section class="hero shell" aria-labelledby="hero-title">
+<div class="hero-text"><p class="eyebrow"><span></span> MÉRIDA, YUCATÁN</p>
+<h1 id="hero-title">Todo empieza<br>con <em>un dip.</em></h1>
+<p>Cuatro sabores preparados con queso crema Philadelphia. Elige tus favoritos y arma la botana para compartir.</p>
+<a class="button cream" href="#menu">Ver los sabores</a></div>
+<div class="hero-art" aria-hidden="true"><div class="hero-img"></div><div class="hero-note">Abre.<br>Unta.<br>Comparte.</div></div>
+</section>
+<div class="shell ordering">
+<section id="menu" aria-labelledby="menu-title">
+<div class="menu-heading"><p class="eyebrow">ELIGE</p><h2 id="menu-title">Los cuatro de la casa</h2>
+<p>Elige la presentación antes de agregar cada sabor.</p></div>
+<div class="cards" id="catalog"></div>
+<noscript><p>Presentaciones: 250 g por $50 y 1 kg por $200. Sabores: ajo, xcatik, chipotle y queso de bola.</p><a class="button" href="https://wa.me/529995432893">Pedir por WhatsApp</a></noscript>
+</section>
+<section class="cart" id="pedido" aria-labelledby="cart-title">
+<p class="eyebrow">REVISA</p>
+<h2 id="cart-title">Tu pedido</h2>
+<div id="items"></div>
+<div class="totals"><span>Subtotal</span><strong id="total">$0</strong></div>
+<label for="note">Fecha o comentario <small>(opcional)</small></label>
+<textarea id="note" rows="2" maxlength="180" placeholder="Ej. Para el sábado"></textarea>
+<a id="whatsapp" class="button whatsapp" aria-disabled="true" target="_blank" rel="noopener noreferrer">Continuar a WhatsApp</a>
+<p class="fine">Se abrirá WhatsApp con el mensaje listo para que tú lo envíes. Confirmamos por chat disponibilidad y cómo recibirlo.</p>
+</section>
+</div>
+</main>
+<footer class="shell"><span>Dips de Doña Conchy</span><span>Mérida, Yucatán · Precios en MXN</span></footer>
+<div class="quick" id="quick" hidden><a class="button" href="#pedido"><span>Ver pedido <span class="count" data-count>0</span></span><strong id="quick-total">$0</strong></a></div>
+<div class="sr-only" role="status" id="status"></div>
+</body>
+</html>
