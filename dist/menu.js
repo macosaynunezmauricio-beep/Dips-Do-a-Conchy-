@@ -43,6 +43,7 @@ if(typeof document!=='undefined') {
   try{cart=safeCart(JSON.parse(localStorage.getItem(KEY)));}catch{}
   const cartEl=$('#items'), wa=$('#whatsapp'), note=$('#note');
   const menu=$('#catalog');
+  const addedTimers=new WeakMap();
   menu.innerHTML=MENU.map(({id,name,description})=>`<article class="card"><img src="fotos/${id}.webp" alt="Dip de ${name} de Doña Conchy" width="500" height="385" loading="lazy"><div class="card-content"><h3>${name}</h3><p class="flavor-description">${description}</p><div class="sizes" role="group" aria-label="Presentación de ${name}">${SIZES.map((s,i)=>`<button type="button" data-size="${s.id}" aria-pressed="${i===0}">${s.name}<small>${mxn(s.price)}</small></button>`).join('')}</div><button type="button" class="button" data-add="${id}" aria-label="Agregar dip de ${name}">Agregar</button></div></article>`).join('');
   const link=()=>{
     const url=orderLink(cart,note.value);
@@ -60,20 +61,34 @@ if(typeof document!=='undefined') {
   }
   function update(key, delta){
     const next=(cart[key]||0)+delta;
-    if(next>MAX_PER_ITEM){$('#status').textContent='Para más unidades de la misma presentación, consúltanos por WhatsApp.';return;}
+    if(next>MAX_PER_ITEM){$('#status').textContent='Para más unidades de la misma presentación, consúltanos por WhatsApp.';return false;}
     if(next>0)cart[key]=next;else delete cart[key];
     try{if(Object.keys(cart).length)localStorage.setItem(KEY,JSON.stringify(cart));else localStorage.removeItem(KEY);}catch{}
     render();
     $('#status').textContent=delta>0?'Dip agregado. Subtotal '+mxn(subtotal(cart)):'Pedido actualizado. Subtotal '+mxn(subtotal(cart));
+    return true;
+  }
+  function resetAdd(button){
+    clearTimeout(addedTimers.get(button));
+    addedTimers.delete(button);
+    delete button.dataset.added;
+    button.textContent='Agregar';
   }
   document.addEventListener('click',e=>{
     const b=e.target.closest('button');
     if(!b)return;
     if(b.dataset.size){
+      if(b.getAttribute('aria-pressed')==='false')resetAdd(b.closest('.card').querySelector('[data-add]'));
       for(const option of b.parentElement.children)option.setAttribute('aria-pressed',String(option===b));
     }
     if(b.dataset.add){
-      update(b.dataset.add+':'+b.closest('.card').querySelector('[aria-pressed=true]').dataset.size,1);
+      if(b.dataset.added==='true')return;
+      const size=b.closest('.card').querySelector('[aria-pressed=true]').dataset.size;
+      if(update(b.dataset.add+':'+size,1)){
+        b.dataset.added='true';
+        b.textContent='Agregado ✓';
+        addedTimers.set(b,setTimeout(()=>resetAdd(b),900));
+      }
     }
     if(b.dataset.step){
       const {key,step}=b.dataset;
@@ -88,6 +103,6 @@ if(typeof document!=='undefined') {
   render();
   if('IntersectionObserver' in window){
     new IntersectionObserver(([e])=>$('#quick').classList.toggle('near-cart',e.isIntersecting),
-      {rootMargin:'0px 0px -70px 0px'}).observe($('#pedido'));
+      {rootMargin:'0px 0px -70px 0px'}).observe($('#cart-title'));
   }
 }
